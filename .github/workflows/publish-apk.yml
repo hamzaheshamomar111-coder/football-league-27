@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Join the parts
-        run: cat Foatball-Empire-2027-test.apk.part* > Foatball-Empire-2027-test.apk
+        run: cat fep27.01 fep27.02 fep27.03 fep27.04 fep27.05 fep27.06 fep27.07 fep27.08 fep27.09 fep27.10 fep27.11 fep27.12 > Foatball-Empire-2027-test.apk
       - name: Verify the hash
         run: |
           ls -l Foatball-Empire-2027-test.apk
