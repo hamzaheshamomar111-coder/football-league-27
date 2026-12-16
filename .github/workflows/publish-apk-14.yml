@@ -1,0 +1,20 @@
+name: publish-apk-14
+on:
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          cat fep14.01 fep14.02 fep14.03 fep14.04 fep14.05 fep14.06 fep14.07 fep14.08 fep14.09 fep14.10 fep14.11 fep14.12 > Foatball-Empire-2027-1.4.apk
+          echo "5cef195c9320e5a134337422d17d59f72c31ae240cfb7aa86bec3ec35775d3cd  Foatball-Empire-2027-1.4.apk" | sha256sum -c -
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.4-test
+          name: Foatball Empire 2027 - test build 1.4 (arm64, debug-signed)
+          files: Foatball-Empire-2027-1.4.apk
