@@ -1,0 +1,23 @@
+name: publish-apk
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the parts
+        run: cat Foatball-Empire-2027-test.apk.part* > Foatball-Empire-2027-test.apk
+      - name: Verify the hash
+        run: |
+          ls -l Foatball-Empire-2027-test.apk
+          echo "3b8a12138f4fc3d615ef7ee86e29ad282a40464bfb2993b58d38ce2dd8ae8cc5  Foatball-Empire-2027-test.apk" | sha256sum -c -
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.3-test
+          name: Foatball Empire 2027 - test build 1.3 (arm64, debug-signed)
+          body: Test build. Install on an arm64 Android phone.
+          files: Foatball-Empire-2027-test.apk
